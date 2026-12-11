@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#f7f8fc" />
+  <meta name="description" content="Understand how your experience lines up with a role and what to learn next." />
+  <title>RoleMap — Find your next step</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="RoleMap home">
+      <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 38 38"><path d="M8 7.5h22v23H8z"/><path d="m13 18.7 4.1 4.2L25.5 14"/></svg></span>
+      <span>Role<span>Map</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a class="nav-current" href="#analyze">Analyze a role</a>
+      <a href="#how-it-works">How it works</a>
+    </nav>
+    <a class="header-link" href="#privacy">Your data, your call <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="top">
+    <section class="hero shell">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span>CAREER CLARITY, BUILT ON EVIDENCE</div>
+        <h1>See your fit.<br /><em>Find your next step.</em></h1>
+        <p>Bring a job description. Add your resume if you have one. Get an honest read on the match—and a practical route to close the gaps.</p>
+        <a class="hero-cta" href="#analyze">Map a role <span aria-hidden="true">↓</span></a>
+        <div class="hero-note"><span class="tiny-shield">⌑</span> No hiring predictions. No invented experience.</div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="map-node node-role"><span class="node-icon">⌘</span><span>ROLE<br /><b>REQUIREMENTS</b></span></div>
+        <div class="map-node node-proof"><span class="node-icon">✓</span><span>YOUR<br /><b>EVIDENCE</b></span></div>
+        <div class="map-node node-route"><span class="node-icon">↗</span><span>LEARNING<br /><b>ROUTE</b></span></div>
+        <svg class="route-lines" viewBox="0 0 500 310"><path d="M112 145C165 145 153 68 227 68S305 143 377 143"/><path d="M111 148C164 150 161 237 230 237S312 145 377 145"/><circle cx="112" cy="146" r="5"/><circle cx="230" cy="68" r="5"/><circle cx="230" cy="237" r="5"/><circle cx="377" cy="145" r="5"/></svg>
+        <span class="art-caption">A clearer route to work you want.</span>
+      </div>
+    </section>
+
+    <section class="workspace shell" id="analyze">
+      <div class="workspace-heading"><div><div class="section-label">START WITH THE ROLE</div><h2>Let’s map it out.</h2><p>Paste the job description first. Your resume is optional.</p></div><button class="sample-button" id="load-sample"><span>✳</span> Try a Java role</button></div>
+      <div class="input-grid">
+        <article class="input-card job-card">
+          <div class="input-card-head"><span class="step-number">01</span><div><h3>Job description</h3><p>What skills and experience does the role ask for?</p></div><span class="required-tag">REQUIRED</span></div>
+          <label class="visually-hidden" for="job-title">Role title</label>
+          <input id="job-title" class="title-input" maxlength="100" placeholder="Role title (optional) · e.g. Java Backend Intern" />
+          <label class="visually-hidden" for="job-description">Paste job description</label>
+          <textarea id="job-description" maxlength="20000" placeholder="Paste the responsibilities and qualifications here…"></textarea>
+          <div class="input-foot"><span>Paste the full description for a more useful map.</span><span id="job-count">0 / 20,000</span></div>
+        </article>
+        <article class="input-card resume-card">
+          <div class="input-card-head"><span class="step-number step-lilac">02</span><div><h3>Your resume <span class="optional-tag">OPTIONAL</span></h3><p>We’ll look for evidence in the text you provide.</p></div></div>
+          <label class="upload-zone" id="upload-zone" for="resume-file">
+            <input id="resume-file" type="file" accept=".txt,text/plain" />
+            <span class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V4m-4 4 4-4 4 4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></span>
+            <span class="upload-title" id="upload-title">Drop a .txt resume here or <b>browse</b></span>
+            <span class="upload-caption">Or paste resume text below</span>
+          </label>
+          <label class="visually-hidden" for="resume-text">Paste resume text</label>
+          <textarea id="resume-text" class="resume-text" maxlength="40000" placeholder="Paste your resume text…"></textarea>
+          <div class="input-foot"><span>Processed by the app server; not saved by this demo.</span><span id="resume-count">0 / 40,000</span></div>
+        </article>
+      </div>
+      <div class="analyze-row"><div class="privacy-inline"><span class="privacy-icon">◈</span><span><b>No server storage.</b> Text is processed in memory for this analysis.</span></div><button class="analyze-button" id="analyze-button"><span class="button-text">Build my role map</span><span class="button-arrow">↗</span></button></div>
+      <div id="error-banner" class="error-banner" role="alert" hidden></div>
+    </section>
+
+    <section class="report shell" id="report" aria-live="polite" hidden>
+      <div class="report-topline"><div><div class="section-label">YOUR ROLE MAP</div><h2 id="report-title">Role analysis</h2><p id="report-subtitle"></p></div><div class="report-actions"><button class="outline-button" id="copy-report">Copy summary <span>↗</span></button><button class="icon-button" id="new-analysis" aria-label="Start a new analysis">＋</button></div></div>
+      <div class="report-grid">
+        <div class="report-main">
+          <article class="score-card" id="score-card"></article>
+          <div class="report-section-head"><div><div class="section-label">ROLE REQUIREMENTS</div><h3>What the role is asking for</h3></div><span class="requirement-count" id="requirement-count"></span></div>
+          <div id="requirement-list" class="requirement-list"></div>
+          <div class="method-note" id="method-note"></div>
+        </div>
+        <aside class="roadmap-card">
+          <div class="roadmap-top"><div class="section-label">YOUR NEXT MOVES</div><span class="route-badge">PERSONAL ROUTE</span><h3 id="roadmap-title">A route you can follow.</h3><p id="roadmap-intro"></p></div>
+          <div id="learning-plan" class="learning-plan"></div>
+        </aside>
+      </div>
+      <div class="report-bottom-note"><span>✳</span><p>This report compares text to stated job requirements. It can miss equivalent wording and cannot measure your full ability. Review the evidence and edit anything that doesn’t reflect your experience.</p></div>
+    </section>
+
+    <section class="how shell" id="how-it-works">
+      <div class="how-intro"><div class="section-label">CLEAR, NOT MAGIC</div><h2>A map you can<br /><em>check and act on.</em></h2><p>Every result has a reason. You stay in control of your story and your next move.</p></div>
+      <div class="how-steps"><article><span>01</span><div><h3>Read the role</h3><p>Turn a job description into must-haves and preferred skills you can review.</p></div></article><article><span>02</span><div><h3>Show the evidence</h3><p>When there’s a resume, connect matches to the exact text. Missing from a resume never means missing from you.</p></div></article><article><span>03</span><div><h3>Choose your route</h3><p>Get an ordered learning path with resources and small projects to prove what you’ve learned.</p></div></article></div>
+    </section>
+    <section class="privacy-section" id="privacy"><div class="shell privacy-inner"><div><div class="section-label">CLEAR ABOUT YOUR DATA</div><h2>Your resume isn’t the product.</h2><p>Analysis text is sent to the RoleMap server you’re using and processed in memory; this demo doesn’t save it. If you run RoleMap locally, that server is on your own computer.</p></div><div class="privacy-stamp"><span>⌑</span><b>NO SERVER<br />RETENTION</b></div></div></section>
+  </main>
+  <footer class="site-footer shell"><a class="brand footer-brand" href="#top"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 38 38"><path d="M8 7.5h22v23H8z"/><path d="m13 18.7 4.1 4.2L25.5 14"/></svg></span><span>Role<span>Map</span></span></a><span>SEE YOUR FIT. FIND YOUR NEXT STEP.</span><a href="#top">Back to top ↑</a></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

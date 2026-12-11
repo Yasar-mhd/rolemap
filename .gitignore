@@ -1,0 +1,7 @@
+target/
+*.class
+.idea/
+.vscode/
+.env
+*.log
+Thumbs.db
